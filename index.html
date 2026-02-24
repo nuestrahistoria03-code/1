@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avance #3 - Doctorado en Educación UTEL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --utel-green: #69B32D;
+            --utel-dark: #1A1A1A;
+            --utel-bg: #F0F4F0;
+            --white: #FFFFFF;
+            --slate-600: #475569;
+            --slate-800: #1e293b;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 40px 0; 
+            background-color: var(--utel-bg); 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            gap: 50px;
+            font-family: 'Inter', sans-serif; 
+            color: var(--slate-800);
+        }
+
+        /* Contenedor de Diapositiva */
+        .slide {
+            width: 1280px; 
+            height: 720px;
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            display: flex; 
+            flex-direction: column;
+            padding: 60px 80px; 
+            position: relative; 
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Elementos Decorativos */
+        .slide::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            height: 10px;
+            background: var(--utel-green);
+        }
+
+        /* Encabezado Institucional */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .uni-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--utel-green);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .project-meta {
+            font-size: 12px;
+            color: var(--slate-600);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Títulos */
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        .slide-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--utel-dark);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .slide-title i {
+            color: var(--utel-green);
+            font-size: 32px;
+        }
+
+        /* Contenido */
+        .content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        p, li {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--slate-600);
+        }
+
+        strong {
+            color: var(--utel-dark);
+        }
+
+        /* Grillas y Tarjetas */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        .card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease;
+        }
+
+        .card h4 {
+            color: var(--utel-green);
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: var(--utel-green);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-size: 18px;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 18px;
+            background: #fff;
+        }
+
+        .row-total {
+            background: #f1f5f9;
+            font-weight: 700;
+        }
+
+        /* Estilo Portada */
+        .cover-content {
+            text-align: center;
+            align-items: center;
+        }
+
+        .cover-content h1 {
+            font-size: 56px;
+            color: var(--utel-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .badge {
+            background: var(--utel-green);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        /* Citasy Bloques Especiales */
+        .quote-box {
+            background: var(--utel-dark);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .quote-box p {
+            color: #cbd5e1;
+            font-style: italic;
+            font-size: 22px;
+        }
+
+        .quote-box span {
+            display: block;
+            margin-top: 20px;
+            text-align: right;
+            color: var(--utel-green);
+            font-weight: 700;
+        }
+
+        /* Animaciones Simples */
+        .slide { animation: slideIn 0.8s ease-out; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DIAPOSITIVA 1: PORTADA -->
+    <section class="slide" id="slide1">
+        <div class="header">
+            <span class="uni-brand">Universidad Tecnológica Latinoamericana en Línea</span>
+            <span class="project-meta">Doctorado en Educación</span>
+        </div>
+        <div class="content cover-content">
+            <div class="badge">AVANCE #3 - PROYECTO DE INVESTIGACIÓN</div>
+            <h1>Gestión del Talento Humano <br>por Competencias</h1>
+            <p style="font-size: 24px; max-width: 900px;">Programa para la retención y desarrollo del personal joven en instituciones educativas privadas de Soacha, Cundinamarca.</p>
+            
+            <div style="margin-top: 60px; display: flex; gap: 80px;">
+                <div style="text-align: left;">
+                    <p style="font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--utel-green);">INVESTIGADORES:</p>
+                    <p style="font-size: 18px; font-weight: 600;">Karen Vanessa Salcedo Arellano</p>
+                    <p style="font-size: 18px; font-weight: 600;">Mauricio Alirio Sanchez Bello</p>
+                </div>
+                <div style="text-align: left;">
+                    <p style="font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--utel-green);">FECHA DE PRESENTACIÓN:</p>
+                    <p style="font-size: 18px; font-weight: 600;">Febrero 2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 2: PRESENTACIÓN GENERAL -->
+    <section class="slide" id="slide2">
+        <div class="header">
+            <span class="uni-brand">Contextualización del Proyecto</span>
+            <span class="project-meta">Resumen Ejecutivo</span>
+        </div>
+        <h2 class="slide-title"><i class="fas fa-project-diagram"></i> Presentación del Proyecto</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div class="card" style="background: #f0f7e9; border-color: var(--utel-green);">
+                    <h4>Naturaleza de la Propuesta</h4>
+                    <p style="font-size: 18px;">El proyecto surge como una respuesta técnica y humana a la <strong>inestabilidad laboral</strong> docente en Soacha. Se propone un Modelo de Gestión que trasciende la capacitación administrativa, enfocándose en la <strong>profesionalización del docente joven</strong> como eje de calidad institucional.</p>
+                </div>
+                <div class="card">
+                    <h4>Alcance</h4>
+                    <p style="font-size: 18px;">Dirigido a instituciones privadas que enfrentan una rotación del 40% anual. El modelo busca convertir la "docencia de paso" en una <strong>trayectoria profesional estable</strong>, beneficiando tanto al bienestar del docente como a la continuidad del aprendizaje de los estudiantes.</p>
+                </div>
+            </div>
+            <div style="margin-top: 30px; border-left: 5px solid var(--utel-green); padding-left: 20px;">
+                <p style="font-size: 18px; font-weight: 500;">"No se trata solo de retener personal, sino de desarrollar capital profesional para transformar el entorno educativo local."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 3: OBJETIVOS -->
+    <section class="slide" id="slide3">
+        <div class="header">
+            <span class="uni-brand">Marco Estratégico</span>
+            <span class="project-meta">Objetivos del Programa</span>
+        </div>
+        <h2 class="slide-title"><i class="fas fa-bullseye"></i> Objetivos Generales</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div class="card">
+                    <h4>01. Competencias Técnicas</h4>
+                    <p style="font-size: 17px;">Fortalecer las habilidades de gestión de aula y evaluación mediante rutas de aprendizaje certificables.</p>
+                </div>
+                <div class="card">
+                    <h4>02. Alineación Institucional</h4>
+                    <p style="font-size: 17px;">Vincular el plan de carrera individual con la misión de calidad y los objetivos estratégicos de cada colegio.</p>
+                </div>
+                <div class="card">
+                    <h4>03. Retención Efectiva</h4>
+                    <p style="font-size: 17px;">Mitigar la deserción del personal menor de 30 años a través de sistemas de reconocimiento y acompañamiento.</p>
+                </div>
+                <div class="card">
+                    <h4>04. Cultura de Desempeño</h4>
+                    <p style="font-size: 17px;">Instaurar un sistema de evaluación transparente que promueva la meritocracia y la justicia organizacional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 4: JUSTIFICACIÓN -->
+    <section class="slide" id="slide4">
+        <div class="header">
+            <span class="uni-brand">Fundamentación Teórica</span>
+            <span class="project-meta">Por qué es necesario</span>
+        </div>
+        <h2 class="slide-title"><i class="fas fa-balance-scale"></i> Justificación</h2>
+        <div class="content">
+            <div class="grid-2" style="align-items: center;">
+                <div>
+                    <p>La problemática en Soacha es crítica: <strong>contratos de 10 meses</strong> y salarios que no compensan la carga prestacional. Esto genera un déficit en competencias del 60% en el personal joven.</p>
+                    <p style="margin-top: 20px;"><strong>Martha Alles (2016)</strong> sustenta que la gestión por competencias permite cerrar brechas de desempeño y asegura que la formación se traduzca en resultados reales.</p>
+                </div>
+                <div class="quote-box">
+                    <p>"La precarización laboral en educación no es solo un problema económico; es un riesgo sistémico para la calidad pedagógica y la formación de ciudadanos."</p>
+                    <span>— Reflexión Doctoral Utel</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 5: ESTRATEGIA - MENTORING -->
+    <section class="slide" id="slide5">
+        <div class="header">
+            <span class="uni-brand">Eje Estratégico I</span>
+            <span class="project-meta">Estrategia General</span>
+        </div>
+        <h2 class="slide-title"><i class="fas fa-users-cog"></i> Plan 1: Mentoring Interno</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div class="card" style="border-left: 6px solid var(--utel-green);">
+                    <h4>Liderazgo Académico</h4>
+                    <p style="font-size: 17px;">Los coordinadores de área asumen el rol de mentores. Su función es <strong>humanizar la experiencia laboral</strong> inicial, guiando al docente en la resolución de conflictos y adaptación institucional.</p>
+                </div>
+                <div class="card">
+                    <h4>Estructura de Sesiones</h4>
+                    <ul style="font-size: 16px; margin: 0; padding-left: 20px;">
+                        <li>Encuentros quincenales de reflexión pedagógica.</li>
+                        <li>Modelado de prácticas de aula exitosas.</li>
+                        <li>Seguimiento emocional y profesional.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top: 30px; text-align: center; color: var(--utel-green); font-weight: 700;">"El mentor no supervisa, construye comunidad profesional."</p>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 6: ESTRATEGIA - RUTAS -->
+    <section class="slide" id="slide6">
+        <div class="header">
+            <span class="uni-brand">Eje Estratégico II</span>
+            <span class="project-meta">Estrategia General</span>
+        </div>
+        <h2 class="slide-title"><i class="fas fa-layer-group"></i> Plan 2: Rutas Modulares</h2>
+        <div class="content">
+            <div class="grid-3">
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-chalkboard-teacher" style="font-size: 40px; color: var(--utel-green); margin-bottom: 20px;"></i>
+                    <h4>Módulo 1</h4>
+                    <p style="font-size: 15px;">Gestión Estratégica del Aula y Manejo de Grupos Heterogéneos.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-clipboard-check" style="font-size: 40px; color: var(--utel-green); margin-bottom: 20px;"></i>
+                    <h4>Módulo 2</h4>
+                    <p style="font-size: 15px;">Evaluación Formativa y Retroalimentación Efectiva.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-handshake" style="font-size: 40px; color: var(--utel-green); margin-bottom: 20px;"></i>
+                    <h4>Módulo 3</h4>
+                    <p style="font-size: 15px;">Mediación de Conflictos y Convivencia Escolar.</p>
+                </div>
+            </div>
+            <div style="margin-top: 40px; background: #f1f5f9; padding: 20px; border-radius: 12px; text-align: center;">
+                <p style="margin: 0; font-weight: 600;">Total: 48 Horas de formación presencial aplicada al año escolar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 7: PRESUPUESTO -->
+    <section class="slide" id="slide7">
+        <div class="header">
+            <span class="uni-brand">Viabilidad Financiera</span>
+            <span class="project-meta">Presupuesto Total Previsto</span>
+        </div>
+        <h2 class="slide-title"><i class="fas fa-coins"></i> Inversión del Programa</h2>
+        <div class="content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rubro del Programa</th>
+                        <th>Costo (COP)</th>
+                        <th>Justificación Técnica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Formador Externo Especializado</strong></td>
+                        <td>$ 1.200.000</td>
+                        <td>Garantizar neutralidad y actualización pedagógica.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Incentivo a Mentores Internos (4)</strong></td>
+                        <td>$ 1.200.000</td>
+                        <td>Reconocimiento a la carga adicional de tutoría.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Material Didáctico y Digital</strong></td>
+                        <td>$ 300.000</td>
+                        <td>Guías impresas y licencias de portafolio docente.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reserva para Contingencias</strong></td>
+                        <td>$ 500.000</td>
+                        <td>Ajustes logísticos durante la implementación.</td>
+                    </tr>
+                    <tr class="row-total">
+                        <td>TOTAL INVERSIÓN ANUAL</td>
+                        <td>$ 3.200.000</td>
+                        <td>Costo inferior a la rotación de 4 docentes.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 8: DIFUSIÓN -->
+    <section class="slide" id="slide8">
+        <div class="header">
+            <span class="uni-brand">Cultura Organizacional</span>
+            <span class="project-meta">Acciones de Difusión</span>
+        </div>
+        <h2 class="slide-title"><i class="fas fa-bullhorn"></i> Difusión y Comunicación</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Identidad del Programa</h4>
+                    <p style="font-size: 17px;">Lanzamiento oficial bajo el lema: <br> <strong style="color: var(--utel-green); font-size: 24px;">"Tu crecimiento nos importa"</strong></p>
+                </div>
+                <div class="card">
+                    <h4>Medios de Difusión</h4>
+                    <ul style="font-size: 16px; line-height: 1.8;">
+                        <li>Inclusión formal en el PEI institucional.</li>
+                        <li>Carteleras físicas y boletines digitales.</li>
+                        <li>Actos de reconocimiento con padres de familia.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top: 40px; font-size: 18px; text-align: center; italic">"El programa debe ser percibido como un beneficio contractual y de vida."</p>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 9: EVALUACIÓN -->
+    <section class="slide" id="slide9">
+        <div class="header">
+            <span class="uni-brand">Control de Calidad</span>
+            <span class="project-meta">Criterios de Evaluación</span>
+        </div>
+        <h2 class="slide-title"><i class="fas fa-search-plus"></i> Evaluación del Desempeño</h2>
+        <div class="content">
+            <div class="grid-3">
+                <div class="card">
+                    <h4>Criterio Alles</h4>
+                    <p style="font-size: 15px;">Guía de observación técnica con escala de 5 niveles (Excelente a Mejora Urgente).</p>
+                </div>
+                <div class="card">
+                    <h4>Lista de Cotejo</h4>
+                    <p style="font-size: 15px;">Evaluación sumativa de planes de clase y materiales diseñados por el docente.</p>
+                </div>
+                <div class="card">
+                    <h4>Modelo 360°</h4>
+                    <p style="font-size: 15px;">Retroalimentación dialogada entre pares para fortalecer la ética colaborativa.</p>
+                </div>
+            </div>
+            <div style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+                <p style="font-size: 16px;"><strong>Indicador de Éxito:</strong> Reducción del 25% en la tasa de deserción voluntaria tras el primer año.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAPOSITIVA 10: CONCLUSIONES -->
+    <section class="slide" id="slide10">
+        <div class="header">
+            <span class="uni-brand">Cierre de la Investigación</span>
+            <span class="project-meta">Conclusiones Finales</span>
+        </div>
+        <h2 class="slide-title"><i class="fas fa-check-double"></i> Conclusiones</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div>
+                    <p style="font-size: 18px; margin-bottom: 25px;"><strong>01. Eficiencia de Costos:</strong> Se concluye que el modelo es financieramente viable, pues el costo total es inferior a los gastos derivados del reclutamiento reactivo recurrente.</p>
+                    <p style="font-size: 18px;"><strong>02. Humanización Laboral:</strong> El mentoring institucional rompe el ciclo de abandono profesional en Soacha, validando la tesis de que el docente joven necesita acompañamiento, no solo supervisión.</p>
+                </div>
+                <div>
+                    <p style="font-size: 18px; margin-bottom: 25px;"><strong>03. Justicia Social:</strong> El programa mitiga la precarización al ofrecer formación certificable, mejorando el perfil profesional del docente para su futuro laboral.</p>
+                    <p style="font-size: 18px;"><strong>04. Impacto en Calidad:</strong> La estabilidad del talento humano garantiza la continuidad de los proyectos pedagógicos, elevando el prestigio institucional en el municipio.</p>
+                </div>
+            </div>
+            <div style="margin-top: 50px; text-align: center; border-top: 2px solid var(--utel-green); padding-top: 20px;">
+                <p style="font-weight: 700; font-size: 24px; color: var(--utel-green); margin: 0;">¡MUCHAS GRACIAS POR SU ATENCIÓN!</p>
+                <p style="font-size: 14px; margin-top: 5px;">Karen Vanessa Salcedo | Mauricio Alirio Sanchez</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
